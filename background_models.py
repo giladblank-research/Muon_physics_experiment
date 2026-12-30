@@ -75,7 +75,7 @@ for name, (f, p0) in models.items():
     with np.errstate(divide="ignore", invalid="ignore"):
         dev = 2 * np.sum(mu - N + np.where(N > 0, N * np.log(N / mu), 0.0))
     logL = np.sum(poisson.logpmf(N, mu))
-    aic = 2 * k - 2 * logL
+
     # parameter errors from numerical Hessian of the NLL
     eps = 1e-4
     H = np.zeros((k, k))
@@ -90,7 +90,7 @@ for name, (f, p0) in models.items():
     perr = np.sqrt(np.diag(np.linalg.inv(H)))
     results[name] = dict(p=p, perr=perr, k=k, ndf=ndf, chi2=chisq,
                          chi2red=chisq / ndf, pval=chi2.sf(chisq, ndf),
-                         dev=dev, aic=aic, f=f)
+                         dev=dev,  f=f)
 
 aic_min = min(r["aic"] for r in results.values())
 print(f"control region: {ctrl_start} < t < {tmax} ns, {len(N)} bins, {N.sum()} events, "
