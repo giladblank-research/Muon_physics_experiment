@@ -62,7 +62,7 @@ labels = {
 #results = {}
 #for name, (f, p0) in models.items():
 #    p, cov = curve_fit(lambda x, *q: f(x, q), xs, N, p0=p0,
-                       sigma=sigma, absolute_sigma=True, maxfev=20000)
+  #                     sigma=sigma, absolute_sigma=True, maxfev=20000)
 #    perr = np.sqrt(np.diag(cov))                # errors from the covariance matrix
 #    mu = f(xs, p)
 #    k = len(p)
