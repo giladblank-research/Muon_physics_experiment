@@ -120,7 +120,7 @@ for name, r in results.items():
           f"dAIC = {r['aic'] - aic_min:.2f}")
 
 # --- plot ---
-# Garwood (exact Poisson) 68% intervals, so empty bins still get an upper error
+# (exact Poisson) 68% intervals, so empty bins still get an upper error
 from scipy.stats import chi2 as c2
 lo = np.where(N > 0, c2.ppf(0.16, 2 * N) / 2, 0)
 hi = c2.ppf(0.84, 2 * (N + 1)) / 2
