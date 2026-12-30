@@ -83,7 +83,7 @@ a0, a1 = p
 a0_e, a1_e = perr
 
 mu = model(x, a0, a1)
-chisq = np.sum((n - mu) ** 2 / mu)       # Pearson chi2, model variance
+chisq = np.sum((n - mu) ** 2 / mu)       # chi2, model variance
 ndf = len(n) - 2
 pval = chi2.sf(chisq, ndf)
 
