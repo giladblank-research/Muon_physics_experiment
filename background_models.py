@@ -19,6 +19,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 from scipy.stats import chi2, poisson
+#from scipy.optimize import curve_fit
 
 files = sys.argv[1:-1]
 out = sys.argv[-1]
@@ -56,7 +57,23 @@ labels = {
     "Logarithmic": r"$a + b\ln t$",
     "Inverse 1/x": r"$a + b/t$",
 }
+#sigma = np.sqrt(np.maximum(N, 1))               # sqrt(N) errors, 1 for empty bins
 
+#results = {}
+#for name, (f, p0) in models.items():
+#    p, cov = curve_fit(lambda x, *q: f(x, q), xs, N, p0=p0,
+                       sigma=sigma, absolute_sigma=True, maxfev=20000)
+#    perr = np.sqrt(np.diag(cov))                # errors from the covariance matrix
+#    mu = f(xs, p)
+#    k = len(p)
+#    ndf = len(N) - k
+#    chisq = np.sum(((N - mu) / sigma) ** 2)     # normal chi2 with sqrt(N) errors
+ #   logL = np.sum(poisson.logpmf(N, np.clip(mu, 1e-12, None)))
+#    aic = 2 * k - 2 * logL                       # kept only so the later print lines still run
+ #   dev = np.nan
+ #   results[name] = dict(p=p, perr=perr, k=k, ndf=ndf, chi2=chisq,
+                      #   chi2red=chisq / ndf, pval=chi2.sf(chisq, ndf),
+                      #   dev=dev, aic=aic, f=f)
 def nll(p, f):
     mu = f(xs, p)
     if np.any(mu <= 0):
