@@ -102,12 +102,11 @@ for name, r in results.items():
           f"p = {r['pval']:.3f}, deviance = {r['dev']:.2f}, AIC = {r['aic']:.2f}, "
           f"dAIC = {r['aic'] - aic_min:.2f}")
 
-# --- plot ---
-
+# --- plot ---#
+#  (exact Poisson) 68% intervals, so empty bins still get an upper erro
 from scipy.stats import chi2 as c2
-lo = N - np.sqrt(N)                                  # classic sqrt(N) for every bin
-hi = np.where(N > 0, N + np.sqrt(N), 1)           
-
+lo = np.where(N > 0, c2.ppf(0.16, 2 * N) / 2, 0)
+hi = c2.ppf(0.84, 2 * (N + 1)) / 2
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 7.5), dpi=200,
                                gridspec_kw={"height_ratios": [3, 1.3]}, sharex=True)
 ax1.errorbar(x, N, yerr=[N - lo, hi - N], fmt="o", ms=4, color="#1B3550",
