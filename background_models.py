@@ -71,7 +71,7 @@ for name, (f, p0) in models.items():
     mu = f(xs, p)
     k = len(p)
     ndf = len(N) - k
-    pearson = np.sum((N - mu) ** 2 / mu)        # chi2 with model-based variance
+    chisq = np.sum((N - mu) ** 2 / mu)        # chi2 with model-based variance
     with np.errstate(divide="ignore", invalid="ignore"):
         dev = 2 * np.sum(mu - N + np.where(N > 0, N * np.log(N / mu), 0.0))
     logL = np.sum(poisson.logpmf(N, mu))
@@ -88,8 +88,8 @@ for name, (f, p0) in models.items():
             mm[i] -= eps; mm[j] -= eps
             H[i, j] = (nll(pp, f) - nll(pm, f) - nll(mp, f) + nll(mm, f)) / (4 * eps * eps)
     perr = np.sqrt(np.diag(np.linalg.inv(H)))
-    results[name] = dict(p=p, perr=perr, k=k, ndf=ndf, chi2=pearson,
-                         chi2red=pearson / ndf, pval=chi2.sf(pearson, ndf),
+    results[name] = dict(p=p, perr=perr, k=k, ndf=ndf, chi2=chisq,
+                         chi2red=chisq / ndf, pval=chi2.sf(chisq, ndf),
                          dev=dev, aic=aic, f=f)
 
 aic_min = min(r["aic"] for r in results.values())
