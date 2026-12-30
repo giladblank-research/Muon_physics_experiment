@@ -106,7 +106,7 @@ for name, r in results.items():
 
 from scipy.stats import chi2 as c2
 lo = N - np.sqrt(N)                                  # classic sqrt(N) for every bin
-hi = np.where(N > 0, N + np.sqrt(N), 1.83)           # empty bin: upper bar 1.83 (68% Poisson limit)
+hi = np.where(N > 0, N + np.sqrt(N), 1)           
 
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 7.5), dpi=200,
                                gridspec_kw={"height_ratios": [3, 1.3]}, sharex=True)
